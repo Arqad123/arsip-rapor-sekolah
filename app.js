@@ -35,7 +35,10 @@ app.get('/', async (req, res) => {
   } catch (e) {
     info = `<div class="note err"><b>Penyimpanan tidak dapat dihubungi.</b><br>${esc(e.name || '')}: ${esc(e.message)}</div>`;
   }
-  res.send(halaman(`<h1>Arsip Rapor Siswa</h1><p class="sub">Unggah hasil pindaian rapor per semester.</p>${info}
+  let stat = '';
+  try { const o = await daftar('siswa/'); const kb = o.reduce((a, x) => a + x.Size, 0) / 1024;
+    stat = `<div class="stats"><div><b>${o.length}</b><span>Total berkas</span></div><div><b>${new Set(o.map(x => x.Key.split('/')[1])).size}</b><span>NISN berbeda</span></div><div><b>${kb.toFixed(1)} KB</b><span>Ruang terpakai</span></div></div>`; } catch (e) {}
+  res.send(halaman(`<h1>Arsip Rapor Siswa</h1><p class="sub">Unggah hasil pindaian rapor per semester.</p>${stat}${info}
     <form method="post" action="/unggah" enctype="multipart/form-data"><fieldset><legend>Berkas Baru</legend><div class="row">
       <div><label>NISN</label><input name="kode" placeholder="0081234567" required></div>
       <div><label>Nama Siswa</label><input name="nama" required></div>

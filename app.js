@@ -5,6 +5,7 @@ const os = require('os');
 const { simpan, daftar, ambil, BUCKET } = require('./storage');
 
 const app = express();
+require('./lib/auth')(app, { brand: 'SMA Negeri 9 Harapan', warna: '#1e4d8c', slogan: 'Rapor dan ijazah tersimpan rapi dan bisa dicari kapan saja oleh guru wali kelas.', loginBg: '', aksi: {'/unggah':'Mengunggah berkas'} });
 const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 10 * 1024 * 1024 } });
 app.use(express.urlencoded({ extended: true }));
 app.use(express.static(__dirname + '/public'));
@@ -17,7 +18,7 @@ const SIDE = `<div class="bx"><h3>Tata Usaha</h3><div class="in">Senin&ndash;Jum
 function halaman(isi) {
   return `<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <title>SMA Negeri 9 Harapan</title><link rel="stylesheet" href="/style.css"></head><body>
-  <header><b>SMA Negeri 9 Harapan<small>Arsip Rapor &amp; Ijazah Digital</small></b><div class="m">Server ${esc(os.hostname())}<br>Bucket ${esc(BUCKET)}</div></header>
+  <header><b>SMA Negeri 9 Harapan<small>Arsip Rapor &amp; Ijazah Digital</small></b><div class="m">Server ${esc(os.hostname())}<br>Bucket ${esc(BUCKET)}</div></header><section class="hero"><div class="hin"><div><h2>Arsip Akademik Siswa</h2><p>Rapor dan ijazah tersimpan rapi dan bisa dicari kapan saja oleh guru wali kelas.</p><div class="chips"><span>Tahun ajaran 2026/2027</span><span>Akreditasi A</span><span>Akses khusus guru</span></div></div><svg viewBox="0 0 150 150"><polygon points="75,25 145,60 75,95 5,60"/><path d="M35 75v30c20 18 60 18 80 0V75l-40 20z"/><rect x="132" y="60" width="6" height="45"/></svg></div></section>
   <div class="grid"><main>${isi}</main><aside>${SIDE}</aside></div></body></html>`;
 }
 
